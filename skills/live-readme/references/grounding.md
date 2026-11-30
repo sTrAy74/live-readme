@@ -9,6 +9,7 @@ The README may only claim what the repo or a captured run shows.
 - Invented download counts, benchmarks, testimonials, or customer names
 - Typed terminal output that `capture.ts` did not record
 - A drawn UI when `capture-ui.ts` could not open the app
+- A route list, a prompt, or a source file standing in for a screen a person sees
 - Secrets, tokens, home-directory paths, and real user data. The capture script redacts some of these. Read the frames anyway.
 
 ## Keep

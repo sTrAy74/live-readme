@@ -32,6 +32,7 @@ interface CaptureSpec {
   url?: string;
   file?: string;
   viewport?: { width: number; height: number };
+  deviceScaleFactor?: number;
   fps?: number;
   maxWidth?: number;
   crop: { selector: string; pad?: number };
@@ -39,6 +40,16 @@ interface CaptureSpec {
 }
 
 interface Point {
+  x: number;
+  y: number;
+}
+
+interface Frame {
+  width: number;
+  height: number;
+}
+
+interface Clip extends Frame {
   x: number;
   y: number;
 }
@@ -65,12 +76,15 @@ async function main() {
 
   const fps = spec.fps ?? 12;
   const frameMs = 1000 / fps;
-  const viewport = spec.viewport ?? { width: 880, height: 560 };
+  const viewport = spec.viewport ?? { width: 1040, height: 720 };
   const startUrl = urlOverride || spec.url || (spec.file ? pathToFileURL(resolve(spec.file)).href : "");
   if (!startUrl) throw new Error("capture spec needs url or file, or pass --url");
 
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  const page = await browser.newPage({
+    viewport,
+    deviceScaleFactor: spec.deviceScaleFactor ?? 2,
+  });
   await page.addInitScript((html) => {
     const mount = () => {
       if (document.getElementById("lr-cursor")) return;
@@ -84,6 +98,9 @@ async function main() {
 
   try {
     await openPage(page, startUrl);
+    await page.addStyleTag({
+      content: "nextjs-portal{display:none!important}",
+    });
   } catch (err) {
     await browser.close();
     const message = err instanceof Error ? err.message : String(err);
@@ -94,7 +111,16 @@ async function main() {
   }
 
   await ensureOverlay(page);
-  const clip = await cropBox(page, spec.crop.selector, spec.crop.pad ?? 16, viewport);
+  const pad = spec.crop.pad ?? 16;
+  let frame: Frame;
+  let clip: Clip;
+  try {
+    frame = await fitFrame(page, spec.crop.selector, pad, viewport);
+    clip = await cropBox(page, spec.crop.selector, pad, frame);
+  } catch (err) {
+    await browser.close();
+    throw err;
+  }
   let cursor = { x: clip.x + 28, y: clip.y + 28 };
   const shots: RgbaFrame[] = [];
 
@@ -128,7 +154,6 @@ async function main() {
       const dy = step.dy ?? 240;
       const ms = step.ms ?? 400;
       const frames = framesFor(ms, frameMs);
-      if (step.selector) await page.locator(step.selector).scrollIntoViewIfNeeded();
       for (let i = 1; i <= frames; i++) {
         await page.mouse.wheel(0, dy / frames);
         await push(cursor);
@@ -136,7 +161,7 @@ async function main() {
       continue;
     }
 
-    const target = await centerOf(page, step.selector);
+    const target = await centerOf(page, step.selector, frame);
     const travel = step.ms ?? Math.min(700, Math.max(280, distance(cursor, target) * 1.4));
     await glide(push, cursor, target, travel, frameMs);
 
@@ -236,6 +261,31 @@ async function placeCursor(
   );
 }
 
+const MAX_FRAME = { width: 1280, height: 1100 };
+
+async function fitFrame(
+  page: Page,
+  selector: string,
+  pad: number,
+  viewport: { width: number; height: number },
+): Promise<Frame> {
+  const box = await page.locator(selector).boundingBox();
+  if (!box) throw new Error(`crop selector not found: ${selector}`);
+  const needW = Math.ceil(box.x + box.width + pad);
+  const needH = Math.ceil(box.y + box.height + pad);
+  if (needW > MAX_FRAME.width || needH > MAX_FRAME.height) {
+    throw new Error(
+      `Crop "${selector}" is ${Math.ceil(box.width)}×${Math.ceil(box.height)} and does not fit in ${MAX_FRAME.width}×${MAX_FRAME.height}. Point crop.selector at the heading and the control this GIF demonstrates. Do not crop the whole page, and do not ship a slice that cuts the heading off.`,
+    );
+  }
+  const width = Math.max(viewport.width, Math.min(needW, MAX_FRAME.width));
+  const height = Math.max(viewport.height, Math.min(needH, MAX_FRAME.height));
+  if (width !== viewport.width || height !== viewport.height) {
+    await page.setViewportSize({ width, height });
+  }
+  return { width, height };
+}
+
 async function cropBox(
   page: Page,
   selector: string,
@@ -244,19 +294,32 @@ async function cropBox(
 ) {
   const box = await page.locator(selector).boundingBox();
   if (!box) throw new Error(`crop selector not found: ${selector}`);
-  const x = clamp(Math.floor(box.x - pad), 0, viewport.width - 2);
-  const y = clamp(Math.floor(box.y - pad), 0, viewport.height - 2);
-  const right = clamp(Math.ceil(box.x + box.width + pad), x + 2, viewport.width);
-  const bottom = clamp(Math.ceil(box.y + box.height + pad), y + 2, viewport.height);
+  const x = Math.max(0, Math.floor(box.x - pad));
+  const y = Math.max(0, Math.floor(box.y - pad));
+  const right = Math.ceil(box.x + box.width + pad);
+  const bottom = Math.ceil(box.y + box.height + pad);
+  if (x >= viewport.width - 2 || y >= viewport.height - 2 || right > viewport.width || bottom > viewport.height) {
+    throw new Error(
+      `Crop "${selector}" runs past the ${viewport.width}×${viewport.height} frame. Point crop.selector at the heading and the control this GIF demonstrates. Do not ship a slice that cuts the heading off.`,
+    );
+  }
   return { x, y, width: right - x, height: bottom - y };
 }
 
-async function centerOf(page: Page, selector: string): Promise<Point> {
+async function centerOf(page: Page, selector: string, frame: Frame): Promise<Point> {
   const locator: Locator = page.locator(selector);
-  await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (!box) throw new Error(`selector not found: ${selector}`);
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const point = {
+    x: box.x + box.width / 2,
+    y: box.y + Math.min(box.height / 2, 28),
+  };
+  if (point.x < 0 || point.y < 0 || point.x > frame.width || point.y > frame.height) {
+    throw new Error(
+      `"${selector}" sits outside the ${frame.width}×${frame.height} frame. Include it in the crop. Scrolling during the recording moves the feature out of the picture.`,
+    );
+  }
+  return point;
 }
 
 async function glide(
@@ -292,10 +355,6 @@ function framesFor(ms: number, frameMs: number): number {
 
 function distance(a: Point, b: Point): number {
   return Math.hypot(b.x - a.x, b.y - a.y);
-}
-
-function clamp(n: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, n));
 }
 
 function parseArgs(argv: string[]) {

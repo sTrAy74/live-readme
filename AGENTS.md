@@ -119,7 +119,7 @@ What exists today is the engine, the `live-readme` skill, `refresh.ts`, and this
 | Path | Status |
 | --- | --- |
 | `skills/choreo/scripts/capture.ts` | Works. Runs a real command, parses ANSI into tokens, redacts home paths and obvious secrets. |
-| `skills/choreo/scripts/inspect.ts` | Milestone 5. Repo facts for README planning: manifests, scripts, bins, routes, env key names, README headings. |
+| `skills/choreo/scripts/inspect.ts` | Milestone 5. Repo facts for README planning: manifests, scripts, bins, routes, on-screen labels, env key names, README headings. A nested web app is reported as `appDir`. |
 | `skills/choreo/scripts/refresh.ts` | Milestone 7. Rebuilds every item in `.github/live-readme.json`. |
 | `skills/choreo/scripts/compile.ts` | Milestones 2 and 4. Layouts: `single`, `split-horizontal`, `split-vertical`, `bento-3`. SMIL light/dark SVGs. `type: "code"` panels are Shiki-highlighted with optional `focus` lines. |
 | `skills/live-readme/SKILL.md` plus `references/` | Milestone 6. The flagship skill. Scripts stay in `skills/choreo/scripts/` and are linked at `skills/live-readme/scripts`. |
@@ -224,6 +224,7 @@ Dogfood: `examples/code-panel.json` → `examples/code-panel-light.svg` and `-da
 
 `skills/choreo/scripts/inspect.ts` writes a JSON summary an agent can trust:
 package manager, scripts, bin entries, framework, routes or CLI subcommands,
+on-screen labels (`surface`), and `appDir` when the web app is not at the repo root.
 `.env.example` keys (names only), existing README headings worth keeping.
 Skips `.env`, lockfiles, and build output. Run `npm run inspect`.
 
@@ -236,7 +237,7 @@ The agent decides the story, trims noise, and writes Markdown.
 
 Workflow the skill must enforce:
 
-1. Inspect. State audience, one-sentence value, and the 2–4 features worth showing.
+1. Scan the repo first. State what the project is, who it is for, and the path a person walks. Picture 2–4 of those steps. Routes and prompts are not the project.
 2. Pick a visual per feature using the mix rules above.
 3. Capture for real. Curate. Compile.
 4. Draft the README in the product-page order. Upgrade, don't blank, an existing file.

@@ -2,8 +2,8 @@
 /**
  * Summarize a repository for README planning.
  *
- * Facts only: manifests, scripts, bins, route files, CLI subcommands found
- * in bin sources, `.env.example` key names, and README headings.
+ * Facts only: manifests, scripts, bins, route files, on-screen labels, CLI
+ * subcommands found in bin sources, `.env.example` key names, and README headings.
  * Does not read `.env`, lockfiles, or build output.
  *
  * Usage:
@@ -20,10 +20,12 @@ export interface InspectReport {
   name: string | null;
   description: string | null;
   kind: "web" | "cli" | "library" | "unknown";
+  appDir: string | null;
   frameworks: string[];
   scripts: { name: string; command: string }[];
   bins: { name: string; path: string }[];
   routes: string[];
+  surface: string[];
   cli: { source: string; commands: string[] }[];
   envKeys: { file: string; keys: string[] }[];
   readmeHeadings: { level: number; text: string }[];
@@ -66,7 +68,8 @@ const CLI_PATTERNS = [
 export function inspect(root: string): InspectReport {
   const abs = resolve(root);
   const manifests = listManifests(abs);
-  const pkg = readJson(join(abs, "package.json"));
+  const project = loadProject(abs);
+  const pkg = project.pkg;
   const deps = {
     ...(asRecord(pkg?.dependencies)),
     ...(asRecord(pkg?.devDependencies)),
@@ -89,10 +92,12 @@ export function inspect(root: string): InspectReport {
     name: stringField(pkg, "name") ?? cargoName(abs) ?? pyName(abs),
     description: stringField(pkg, "description"),
     kind,
+    appDir: project.appDir,
     frameworks: [...new Set(frameworks)],
     scripts,
     bins,
     routes,
+    surface: surfaceLabels(abs),
     cli,
     envKeys,
     readmeHeadings,
@@ -156,10 +161,94 @@ function findRoutes(root: string): string[] {
 
 function isRoute(rel: string): boolean {
   const path = rel.replace(/\\/g, "/");
-  if (/^(src\/)?app\/(?:.*\/)?page\.(tsx|jsx|ts|js)$/.test(path)) return true;
-  if (/^(src\/)?pages\/.+\.(tsx|jsx|ts|js)$/.test(path) && !/\/_(app|document|error)\./.test(path)) return true;
-  if (/^(src\/)?routes\/.+\.(tsx|jsx|ts|js|py|go|rs)$/.test(path)) return true;
+  if (/(?:^|\/)app\/(?:.*\/)?(?:page|route)\.(tsx|jsx|ts|js)$/.test(path)) return true;
+  if (/(?:^|\/)pages\/.+\.(tsx|jsx|ts|js)$/.test(path) && !/\/_(app|document|error)\./.test(path)) return true;
+  if (/(?:^|\/)routes\/.+\.(tsx|jsx|ts|js|py|go|rs)$/.test(path)) return true;
   return false;
+}
+
+const WEB_DEPS = new Set(["next", "react", "vue", "svelte", "astro", "@angular/core", "react-router", "react-router-dom"]);
+
+function loadProject(root: string): { pkg: Record<string, unknown> | null; appDir: string | null } {
+  const rootPkg = readJson(join(root, "package.json"));
+  if (rootPkg && isWebPkg(rootPkg)) return { pkg: rootPkg, appDir: null };
+  const nested = findNestedWebPackage(root);
+  if (nested) return nested;
+  return { pkg: rootPkg, appDir: null };
+}
+
+function findNestedWebPackage(root: string): { pkg: Record<string, unknown>; appDir: string } | null {
+  let found: { pkg: Record<string, unknown>; appDir: string } | null = null;
+  walk(root, root, 0, (rel) => {
+    if (found) return;
+    const path = rel.replace(/\\/g, "/");
+    if (!path.endsWith("package.json")) return;
+    if (path.split("/").length > 3) return;
+    const pkg = readJson(join(root, rel));
+    if (!pkg || !isWebPkg(pkg)) return;
+    const appDir = dirname(path);
+    if (!appDir || appDir === ".") return;
+    found = { pkg, appDir };
+  });
+  return found;
+}
+
+function isWebPkg(pkg: Record<string, unknown>): boolean {
+  const deps = { ...asRecord(pkg.dependencies), ...asRecord(pkg.devDependencies) };
+  return Object.keys(deps).some((name) => WEB_DEPS.has(name));
+}
+
+function surfaceLabels(root: string): string[] {
+  const labels = new Set<string>();
+  walk(root, root, 0, (rel) => {
+    if (!/\.(tsx|jsx|vue|svelte|html)$/.test(rel)) return;
+    const file = join(root, rel);
+    let text = "";
+    try {
+      if (statSync(file).size > 200_000) return;
+      text = readFileSync(file, "utf8");
+    } catch {
+      return;
+    }
+    for (const pattern of SURFACE_PATTERNS) {
+      pattern.lastIndex = 0;
+      for (const match of text.matchAll(pattern)) {
+        for (let i = 1; i < match.length; i++) {
+          const label = cleanLabel(match[i] ?? "");
+          if (label) labels.add(label);
+        }
+      }
+    }
+  });
+  const multi = [...labels].filter((text) => text.includes(" ")).sort((a, b) => a.localeCompare(b));
+  const single = [...labels]
+    .filter((text) => !text.includes(" ") && text.length <= 16 && /[a-z]/.test(text))
+    .sort((a, b) => a.localeCompare(b));
+  return [...multi.slice(0, 120), ...single.slice(0, 40)].sort((a, b) => a.localeCompare(b));
+}
+
+const SURFACE_PATTERNS = [
+  />([^<>{}\n]{2,60})</g,
+  /\/>\s*([A-Za-z][^<>\n]{1,40})/g,
+  /^\s*([A-Z][^<>{}\n]{2,40})\s*$/gm,
+  /aria-label=["']([^"']{2,60})["']/g,
+  /\btitle=["']([^"']{2,60})["']/g,
+  /placeholder=["']([^"']{2,80})["']/g,
+  /\?\s*"([^"\n]{2,80})"\s*:\s*"([^"\n]{2,80})"/g,
+  /\?\s*'([^'\n]{2,80})'\s*:\s*'([^'\n]{2,80})'/g,
+  /\blabel=["']([^"']{2,40})["']/g,
+];
+
+function cleanLabel(raw: string): string | null {
+  const text = raw.replace(/\s+/g, " ").trim();
+  if (text.length < 3 || text.length > 80) return null;
+  if (/[{}=;]|=>|function |import |const |className|[/\\]/.test(text)) return null;
+  if (/[,]$/.test(text)) return null;
+  if (/^[A-Z][a-z]+(?:[A-Z][a-z]+)+$/.test(text)) return null;
+  if (/\b(?:bg|text|hover|border|px|py|w|h|flex|grid|rounded|shadow)-/.test(text)) return null;
+  if (!/[A-Za-z]/.test(text)) return null;
+  if (!text.includes(" ") && !/^[A-Z0-9]/.test(text)) return null;
+  return text;
 }
 
 function cliFrom(root: string, bins: { name: string; path: string }[]): InspectReport["cli"] {

@@ -13,7 +13,7 @@ Build a README a stranger can understand in one pass. Every feature visual comes
 
 Two modes:
 
-- **Full README** (default). Inspect, capture, write the page.
+- **Full README** (default). Scan the repo, capture, write the page.
 - **Asset-only.** One GIF, SVG, or PNG plus an embed snippet. Do not edit `README.md` unless the user asked to embed it.
 
 Do not commit, push, or open a PR unless the user asks.
@@ -36,7 +36,7 @@ npx tsx <engine>/capture-ui.ts <gif.json> -o .github/assets/<id>.gif [--url http
 ## Workflow
 
 ```
-- [ ] 1. Inspect
+- [ ] 1. Scan the repo
 - [ ] 2. Choose visuals
 - [ ] 3. Capture for real
 - [ ] 4. Write or upgrade the README
@@ -45,25 +45,36 @@ npx tsx <engine>/capture-ui.ts <gif.json> -o .github/assets/<id>.gif [--url http
 - [ ] 7. Show the diff and stop
 ```
 
-### 1. Inspect
+### 1. Scan the repo
 
-Run `inspect.ts` on the target. Then state, in the reply before editing:
+Do this before a capture spec, a GIF, or any edit to the README. The scan is how you learn what the project is.
 
-- Audience
-- One-sentence value (plain language, from the repo)
-- The 2–4 features worth showing
+Run `inspect.ts` on the target. Treat the report as an index, then read the code it points at until you can explain the project to a stranger:
 
-Use the report's `kind`, `scripts`, `bins`, `routes`, `frameworks`, `envKeys`, and `readmeHeadings`. Read the code those entries point at. Skip `.env`, lockfiles, `dist/`, and credential files.
+- `appDir` is where the app lives. Start there, not at the repo root, when it is set.
+- For `kind: web`, read the page component and every component it renders.
+- For a CLI or library, read the bin or the exported entry and the README's opening.
+- `surface` is the words on the screen. `routes` are files. Neither one is the project summary.
+
+Skip `.env`, lockfiles, `dist/`, and credential files.
+
+State, in the reply, before you choose a visual:
+
+- What it is, in one plain sentence
+- Who it is for
+- The path a person actually walks, named with the words on the screen
+
+A feature is a step on that path. It is not a route path, a prompt constant, or a script name. Pick 2–4 of those steps for a picture only after the path is written down.
 
 ### 2. Choose visuals
 
 | What you are showing | File |
 | --- | --- |
-| Interactive UI | 3–6s GIF |
-| CLI flow, or snippet plus real output | Animated SVG |
+| Interactive UI | 3–6s GIF of that screen |
+| CLI flow, or a snippet the reader would copy, plus real output | Animated SVG |
 | A still screen where motion adds nothing | Framed PNG (`capture-ui.ts` poster, or a one-frame capture) |
 
-Hero: SVG for a CLI or library, GIF or PNG for a UI. At most four feature visuals. Read [references/grounding.md](references/grounding.md) before writing copy.
+Hero: SVG for a CLI or library, GIF or PNG for a UI. At most four visuals. The copy still walks the whole path, including a screen you could not record. Do not drop a step because the visual budget ran out, and do not replace it with a source listing or a route table. Read [references/grounding.md](references/grounding.md) before writing copy.
 
 ### 3. Capture
 
@@ -71,7 +82,9 @@ Hero: SVG for a CLI or library, GIF or PNG for a UI. At most four feature visual
 
 **Code.** `type: "code"`, `lang`, `code` copied from the repo, optional `focus` (1-based). Pair it with a terminal panel only when you also captured the command that runs that snippet. Schema: [../choreo/schema.md](../choreo/schema.md).
 
-**UI.** Write a capture spec (`url` or `file`, `crop.selector`, `steps`). Steps: `goto`, `move`, `click`, `type`, `hover`, `wait`, `scroll`. Try the project's dev script. If auth, a database, or missing env blocks the page, ask once for a localhost URL or demo credentials and pass `--url`. If it still will not open, stop. Do not draw a fake UI.
+**UI.** Write a capture spec (`url` or `file`, `crop.selector`, `steps`). `crop.selector` is the heading plus the control this GIF demonstrates, and both must sit fully inside the frame. Steps: `goto`, `move`, `click`, `type`, `hover`, `wait`, `scroll`. Try the project's dev script (`cd` into `appDir` first when the report has one). If auth, a database, or missing env blocks a later screen, ask once for a localhost URL or demo credentials and pass `--url`. If that screen still will not open, describe it from the component: its title, its buttons, and what it renders, and say it was not recorded. Do not draw it, and do not swap in a prompt, a source file, or a route list.
+
+`capture-ui.ts` fits the viewport to the crop, records at 2×, and refuses a crop that runs past the frame or a step whose target sits outside it. When it throws, pick a tighter selector that still contains the heading and the control, and record again. Do not keep the failed frame.
 
 ### 4. Write the README
 
@@ -82,7 +95,7 @@ Asset-only mode stops after the files and a snippet the user can paste.
 ### 5. Check
 
 - SVG: parses as XML, no `<style>`, no `@keyframes`, no `<script`, each file under 200 KB.
-- GIF: starts with `GIF89a`, under 2 MB (hard stop 5 MB), about 3–6 seconds.
+- GIF: starts with `GIF89a`, under 2 MB (hard stop 5 MB), about 3–6 seconds. Open the poster. The heading is complete, the control is in the frame, and the text is readable at README width. A cut-off heading, a dev-tools badge, or an empty band means the crop is wrong. Record it again.
 - Preview both themes around 890px wide. Alt text describes the action.
 - Paths in the README are relative and exist.
 - Quickstart commands match `inspect` scripts or bins.
