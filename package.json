@@ -1,0 +1,32 @@
+{
+  "name": "choreo",
+  "version": "0.1.0",
+  "description": "Choreographed multi-panel terminal storyboards as GitHub-native animated SVGs",
+  "type": "module",
+  "bin": {
+    "choreo-capture": "./skills/choreo/scripts/capture.ts",
+    "choreo-compile": "./skills/choreo/scripts/compile.ts"
+  },
+  "scripts": {
+    "capture": "tsx skills/choreo/scripts/capture.ts",
+    "compile": "tsx skills/choreo/scripts/compile.ts",
+    "build:example": "tsx skills/choreo/scripts/compile.ts examples/choreo-hero.json -o examples/choreo-hero.svg"
+  },
+  "keywords": [
+    "cursor-skill",
+    "agent-skill",
+    "svg",
+    "readme",
+    "terminal",
+    "animation"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

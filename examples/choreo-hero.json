@@ -1,0 +1,70 @@
+{
+  "layout": "bento-3",
+  "loopSeconds": 12,
+  "holdSeconds": 2.8,
+  "width": 890,
+  "height": 420,
+  "panels": [
+    {
+      "id": "capture",
+      "step": "1",
+      "title": "Capture real CLI",
+      "prompt": "~/choreo $ ",
+      "command": "npm run capture -- -- npm -v",
+      "lines": [
+        {
+          "tokens": [
+            { "text": "Wrote capture.json ", "color": "green" },
+            { "text": "(1 line)", "dim": true }
+          ]
+        },
+        {
+          "tokens": [
+            { "text": "✓ ANSI kept · secrets redacted", "color": "cyan" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compile",
+      "step": "2",
+      "title": "Compile storyboard",
+      "prompt": "~/choreo $ ",
+      "command": "npm run compile -- hero.json",
+      "connectFrom": "capture",
+      "lines": [
+        {
+          "tokens": [
+            { "text": "Wrote hero.svg ", "color": "green" },
+            { "text": "(12s loop)", "dim": true }
+          ]
+        },
+        {
+          "tokens": [
+            { "text": "3 panels · dark/light auto", "color": "cyan" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embed",
+      "step": "3",
+      "title": "Embed in README",
+      "prompt": "~/choreo $ ",
+      "command": "img hero.svg >> README.md",
+      "connectFrom": "compile",
+      "lines": [
+        {
+          "tokens": [
+            { "text": "✓ GitHub-native SVG", "color": "green", "bold": true }
+          ]
+        },
+        {
+          "tokens": [
+            { "text": "No GIF · Retina sharp", "color": "bright-yellow" }
+          ]
+        }
+      ]
+    }
+  ]
+}
