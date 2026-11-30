@@ -23,16 +23,20 @@ changes.
 1. **One flagship skill** named `live-readme`. The terminal/code SVG compiler
    (today called choreo) is an engine inside it, not a second product.
 2. **Visual mix, chosen per feature:**
-   - Interactive UI → 3–6s looping GIF (visible cursor, click ripple, crop
-     around the action, framed, palette-optimized).
+   - A click or change the reader has to see move → 3–6s GIF, cropped to the
+     heading and the control, cursor and click ripple, framed. Type the
+     reader has to read is the PNG poster, not the GIF.
    - CLI / multi-step terminal / library snippet + output → animated SVG.
-   - Static screen, config, or a view where motion adds nothing → framed PNG.
+   - A UI screen, config, or a view where motion adds nothing → framed PNG.
 3. **README shape** is a product page, not a wall of full-width GIFs:
    1. Title + one plain sentence + one verified try command.
-   2. Hero visual (SVG for CLI/SDK, GIF or framed picture for UI).
-   3. Features side by side: short copy + real snippet | GIF or SVG.
-      Use a GitHub-safe HTML `<table>` for the two columns.
-   4. Verified quickstart (commands checked against the real manifest).
+   2. Hero visual (SVG for CLI/SDK, framed PNG for a UI someone reads, GIF only
+      when the motion is the point).
+   3. Features as a heading, two or three sentences, then the picture under
+      the paragraph at 720px. Not a table cell beside the image. GitHub
+      gives the image the column and stacks the words.
+   4. Verified quickstart: a terminal SVG from a real capture, plus the same
+      commands in a fence.
    5. Short architecture / how it works.
    6. `<details>` for flags, env, and config so the first screen stays short.
 4. **Smart upgrade.** If `README.md` exists, keep accurate license, badges,
@@ -124,7 +128,7 @@ What exists today is the engine, the `live-readme` skill, `refresh.ts`, and this
 | `skills/choreo/scripts/compile.ts` | Milestones 2 and 4. Layouts: `single`, `split-horizontal`, `split-vertical`, `bento-3`. SMIL light/dark SVGs. `type: "code"` panels are Shiki-highlighted with optional `focus` lines. |
 | `skills/live-readme/SKILL.md` plus `references/` | Milestone 6. The flagship skill. Scripts stay in `skills/choreo/scripts/` and are linked at `skills/live-readme/scripts`. |
 | `skills/choreo/SKILL.md`, `schema.md` | SVG engine notes. The README workflow is `skills/live-readme/SKILL.md`. |
-| `skills/choreo/scripts/capture-ui.ts`, `encode-gif.ts` | Milestone 3. Playwright steps, DOM cursor, click ripple, crop, window chrome, gifenc palette. No ffmpeg. |
+| `skills/choreo/scripts/capture-ui.ts`, `encode-gif.ts` | Milestone 3. Playwright steps, DOM cursor, click ripple, crop, window chrome. Box-filter scale, 256-color GIF, PNG poster for type. No ffmpeg. |
 | `examples/choreo-hero.json`, `examples/choreo-hero-light.svg`, `examples/choreo-hero-dark.svg` | Terminal SVG dogfood. Light is the `<img>` fallback; dark is the `<picture>` source. |
 | `examples/code-panel.json`, `examples/code-panel-light.svg`, `examples/code-panel-dark.svg` | Code-panel dogfood. Opening of `fitWidth` with line 2 focused. |
 | `examples/fixture-app/index.html`, `examples/feature-gif.json`, `examples/feature.gif` | GIF dogfood. A real local page, not a stand-in for a failed dev server. |
@@ -210,8 +214,9 @@ One storyboard emits `name-light.svg` and `name-dark.svg`:
   between points and a short click ripple. Do not rely on the OS cursor.
 - Crop to the feature selector plus padding, then draw simple window chrome
   in the frame (three dots, radius). Not a full-desktop recording.
-- Encode with `gifenc` (or equivalent pure JS) and a generated palette.
-  `pngjs` for PNG stills. No `ffmpeg`, `gifsicle`, or `vhs` on PATH.
+- Encode with `gifenc` and a 256-color palette. Scale with a box filter, not
+  point sampling. `pngjs` for the poster. Embed that PNG when the type has to
+  be read. No `ffmpeg`, `gifsicle`, or `vhs` on PATH.
 - If the dev server cannot start, stop and ask once. Do not mock the UI.
 
 ### M4 — Code panels (done)

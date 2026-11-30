@@ -70,21 +70,21 @@ A feature is a step on that path. It is not a route path, a prompt constant, or 
 
 | What you are showing | File |
 | --- | --- |
-| Interactive UI | 3–6s GIF of that screen |
+| A click or change the reader has to see move | 3–6s GIF, cropped to that heading and that control |
+| A UI screen the reader has to read | Framed PNG (`capture-ui.ts` writes one beside the GIF) |
 | CLI flow, or a snippet the reader would copy, plus real output | Animated SVG |
-| A still screen where motion adds nothing | Framed PNG (`capture-ui.ts` poster, or a one-frame capture) |
 
-Hero: SVG for a CLI or library, GIF or PNG for a UI. At most four visuals. The copy still walks the whole path, including a screen you could not record. Do not drop a step because the visual budget ran out, and do not replace it with a source listing or a route table. Read [references/grounding.md](references/grounding.md) before writing copy.
+Hero: SVG for a CLI or library. For a UI, a framed PNG of the heading and the first control. A GIF is the hero only when the motion is the point. At most four visuals. The copy still walks the whole path. A screen you could not record is one sentence in that path, not the first line of the page, and not a source listing or a route table. Read [references/grounding.md](references/grounding.md) before writing copy.
 
 ### 3. Capture
 
-**CLI.** Run `capture.ts` on the real command. Curate the tokens into a storyboard (`type` omitted or `"terminal"`). Compile. Do not type output the command did not print.
+**CLI.** Run `capture.ts` on the real command, including the try command in the quickstart. Curate the tokens into a storyboard (`type` omitted or `"terminal"`). Compile light and dark. Do not type output the command did not print. If the command will not exit (a dev server) or cannot run, capture a command that does finish, such as the help output or `npm run`, and keep the dev command in the fence.
 
 **Code.** `type: "code"`, `lang`, `code` copied from the repo, optional `focus` (1-based). Pair it with a terminal panel only when you also captured the command that runs that snippet. Schema: [../choreo/schema.md](../choreo/schema.md).
 
-**UI.** Write a capture spec (`url` or `file`, `crop.selector`, `steps`). `crop.selector` is the heading plus the control this GIF demonstrates, and both must sit fully inside the frame. Steps: `goto`, `move`, `click`, `type`, `hover`, `wait`, `scroll`. Try the project's dev script (`cd` into `appDir` first when the report has one). If auth, a database, or missing env blocks a later screen, ask once for a localhost URL or demo credentials and pass `--url`. If that screen still will not open, describe it from the component: its title, its buttons, and what it renders, and say it was not recorded. Do not draw it, and do not swap in a prompt, a source file, or a route list.
+**UI.** Write a capture spec (`url` or `file`, `crop.selector`, `steps`). `crop.selector` is the heading plus the control, both fully inside the frame. Do not crop the whole page. Steps: `goto`, `move`, `click`, `type`, `hover`, `wait`, `scroll`. Try the project's dev script (`cd` into `appDir` first when the report has one). If auth, a database, or missing env blocks a later screen, ask once for a localhost URL or demo credentials and pass `--url`. If that screen still will not open, describe it from the component: its title, its buttons, and what it renders. One sentence, later in the path. Do not draw it, and do not swap in a prompt, a source file, or a route list.
 
-`capture-ui.ts` fits the viewport to the crop, records at 2×, and refuses a crop that runs past the frame or a step whose target sits outside it. When it throws, pick a tighter selector that still contains the heading and the control, and record again. Do not keep the failed frame.
+`capture-ui.ts` fits the viewport to the crop, records at 2×, and refuses a crop that runs past the frame or a step whose target sits outside it. The PNG poster is the sharp frame. The GIF is the motion, scaled with a box filter into 256 colors. When the script throws, pick a tighter selector that still contains the heading and the control, and record again. Do not keep the failed frame. Embed the PNG when the words have to be read.
 
 ### 4. Write the README
 
@@ -95,8 +95,9 @@ Asset-only mode stops after the files and a snippet the user can paste.
 ### 5. Check
 
 - SVG: parses as XML, no `<style>`, no `@keyframes`, no `<script`, each file under 200 KB.
-- GIF: starts with `GIF89a`, under 2 MB (hard stop 5 MB), about 3–6 seconds. Open the poster. The heading is complete, the control is in the frame, and the text is readable at README width. A cut-off heading, a dev-tools badge, or an empty band means the crop is wrong. Record it again.
-- Preview both themes around 890px wide. Alt text describes the action.
+- GIF: starts with `GIF89a`, under 2 MB (hard stop 5 MB), about 3–6 seconds. Open the poster at README width. The heading is complete, the control is in the frame, and the type is sharp enough to read without zooming. A cut-off heading, soft type, a dev-tools badge, or an empty band means the crop is wrong. Tighten it and record again. If the words are the point, embed the PNG.
+- Preview both themes around 890px wide. A feature sentence is a line of text, not a vertical stack. If it is stacked, it is inside a table next to an image. Move it out. Alt text describes the action.
+- The quickstart shows a terminal SVG from a real capture, and the same commands in a fence.
 - Paths in the README are relative and exist.
 - Quickstart commands match `inspect` scripts or bins.
 

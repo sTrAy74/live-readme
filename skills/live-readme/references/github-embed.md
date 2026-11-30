@@ -17,15 +17,21 @@ Relative paths. Each SVG under ~200 KB or GitHub's image proxy may flatten it to
 
 ## GIF and PNG
 
-GIFs are the motion format for real UI. A repo-local `.mp4` will not play.
+A GIF is for a short motion. A framed PNG is for type the reader has to read. A repo-local `.mp4` will not play.
+
+```html
+<img src=".github/assets/hero.png" width="720" alt="The heading and the control the reader has to read" />
+```
 
 ```html
 <img src=".github/assets/palette.gif" width="720" alt="Cursor picks Blue, then Amber" />
 ```
 
-Alt text is the action, not the word "demo". Target under 2 MB. Hard stop 5 MB. If it will not fit, shorten the steps. Do not crush it into mud.
+Alt text is the action, not the word "demo". Set `width="720"` on a UI image. `width="100%"` inside a table cell lets the image take the row and crush the words. GIF target under 2 MB. Hard stop 5 MB. If it will not fit, shorten the steps. Do not ship a whole page as a GIF.
 
-A framed PNG uses the same `<img>` with a `.png` from `capture-ui.ts`.
+The try command is a terminal SVG from `capture.ts` and `compile.ts`, embedded with the `<picture>` block above. Repeat the commands in a fence under it.
+
+`capture-ui.ts` writes the `.png` poster next to the GIF. Embed the PNG when the words are the point.
 
 ## Manifest
 

@@ -10,6 +10,8 @@ The README may only claim what the repo or a captured run shows.
 - Typed terminal output that `capture.ts` did not record
 - A drawn UI when `capture-ui.ts` could not open the app
 - A route list, a prompt, or a source file standing in for a screen a person sees
+- A whole-page GIF where the reader has to read the type. Use the PNG, cropped to the heading and the control
+- The explanation stuffed into a table cell beside a wide image. The words go in markdown. The picture sits underneath
 - Secrets, tokens, home-directory paths, and real user data. The capture script redacts some of these. Read the frames anyway.
 
 ## Keep

@@ -50,23 +50,41 @@ export function frameShot(shot: RgbaFrame): RgbaFrame {
   return { width, height, data };
 }
 
-/** Scale down so the GIF stays near the README column width. */
+/** Scale down with a box filter so antialiased text stays readable. */
 export function fitWidth(frame: RgbaFrame, maxWidth: number): RgbaFrame {
   if (frame.width <= maxWidth) return frame;
   const scale = maxWidth / frame.width;
   const width = Math.max(1, Math.round(frame.width * scale));
   const height = Math.max(1, Math.round(frame.height * scale));
   const data = new Uint8ClampedArray(width * height * 4);
+  const xScale = frame.width / width;
+  const yScale = frame.height / height;
   for (let y = 0; y < height; y++) {
-    const sy = Math.min(frame.height - 1, Math.floor((y * frame.height) / height));
+    const y0 = Math.floor(y * yScale);
+    const y1 = Math.min(frame.height, Math.max(y0 + 1, Math.ceil((y + 1) * yScale)));
     for (let x = 0; x < width; x++) {
-      const sx = Math.min(frame.width - 1, Math.floor((x * frame.width) / width));
-      const si = (sy * frame.width + sx) * 4;
+      const x0 = Math.floor(x * xScale);
+      const x1 = Math.min(frame.width, Math.max(x0 + 1, Math.ceil((x + 1) * xScale)));
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let a = 0;
+      let n = 0;
+      for (let sy = y0; sy < y1; sy++) {
+        for (let sx = x0; sx < x1; sx++) {
+          const si = (sy * frame.width + sx) * 4;
+          r += frame.data[si]!;
+          g += frame.data[si + 1]!;
+          b += frame.data[si + 2]!;
+          a += frame.data[si + 3]!;
+          n++;
+        }
+      }
       const di = (y * width + x) * 4;
-      data[di] = frame.data[si]!;
-      data[di + 1] = frame.data[si + 1]!;
-      data[di + 2] = frame.data[si + 2]!;
-      data[di + 3] = frame.data[si + 3]!;
+      data[di] = Math.round(r / n);
+      data[di + 1] = Math.round(g / n);
+      data[di + 2] = Math.round(b / n);
+      data[di + 3] = Math.round(a / n);
     }
   }
   return { width, height, data };
@@ -82,12 +100,12 @@ export function encodeGif(frames: RgbaFrame[], delayMs: number): Buffer {
     }
   }
 
-  const sample = sampleRgba(frames, 24_000);
-  const palette = quantize(sample, 128);
+  const sample = sampleRgba(frames, 80_000);
+  const palette = quantize(sample, 256);
   const gif = GIFEncoder();
   const delay = Math.max(20, Math.round(delayMs / 10) * 10);
   frames.forEach((frame, index) => {
-    const indexed = applyPalette(frame.data, palette);
+    const indexed = applyPalette(frame.data, palette, "rgb888");
     gif.writeFrame(indexed, width, height, {
       palette,
       delay,
