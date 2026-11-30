@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="240" viewBox="0 0 890 240" role="img" aria-label="Terminal storyboard">
+  <title>live-readme</title>
+  <desc>Animated terminal storyboard. Theme: light. Motion is SMIL.</desc>
+  <g>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.9500;0.9990;1.0000" values="1;1;0;0"/>
+    <rect width="890" height="240" rx="16" fill="#f4f5f7"/>
+<g id="panel-fit">
+    <rect x="16" y="16" width="858" height="208" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="16" y="16" width="858" height="36" rx="12" fill="#eef0f3"/>
+    <rect x="16" y="44" width="858" height="8" fill="#eef0f3"/>
+    <circle cx="34" cy="34" r="5" fill="#ff5f57"/>
+    <circle cx="52" cy="34" r="5" fill="#febc2e"/>
+    <circle cx="70" cy="34" r="5" fill="#28c840"/>
+    <g>
+          <rect x="838" y="24" width="22" height="20" rx="6" fill="#ddf4ff"/>
+          <text x="849" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0550ae">1</text>
+        </g>
+    <text x="88" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#656d76">encode-gif.ts</text>
+    <clipPath id="clip-fit"><rect x="17" y="52" width="856" height="171"/></clipPath>
+    <g clip-path="url(#clip-fit)">
+      <rect x="24" y="81" width="834" height="18" rx="4" fill="#ddf4ff" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6750;0.7150;0.9500;1.0000" values="0;0;1;1;0"/>
+    </rect>
+<text x="32" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0000;0.1125;0.9500;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#D73A49">export</tspan><tspan fill="#24292E"> </tspan><tspan fill="#D73A49">function</tspan><tspan fill="#24292E"> </tspan><tspan fill="#6F42C1">fitWidth</tspan><tspan fill="#24292E">(</tspan><tspan fill="#E36209">frame</tspan><tspan fill="#D73A49">:</tspan><tspan fill="#24292E"> </tspan><tspan fill="#6F42C1">RgbaFrame</tspan><tspan fill="#24292E">, </tspan><tspan fill="#E36209">maxWidth</tspan><tspan fill="#D73A49">:</tspan><tspan fill="#24292E"> </tspan><tspan fill="#005CC5">number</tspan><tspan fill="#24292E">)</tspan><tspan fill="#D73A49">:</tspan><tspan fill="#24292E"> </tspan><tspan fill="#6F42C1">RgbaFrame</tspan><tspan fill="#24292E"> {</tspan>
+    </text>
+<text x="32" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1125;0.2250;0.9500;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#24292E">  </tspan><tspan fill="#D73A49">if</tspan><tspan fill="#24292E"> (frame.width </tspan><tspan fill="#D73A49">&lt;=</tspan><tspan fill="#24292E"> maxWidth) </tspan><tspan fill="#D73A49">return</tspan><tspan fill="#24292E"> frame;</tspan>
+    </text>
+<text x="32" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2250;0.3375;0.9500;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#24292E">  </tspan><tspan fill="#D73A49">const</tspan><tspan fill="#24292E"> </tspan><tspan fill="#005CC5">scale</tspan><tspan fill="#24292E"> </tspan><tspan fill="#D73A49">=</tspan><tspan fill="#24292E"> maxWidth </tspan><tspan fill="#D73A49">/</tspan><tspan fill="#24292E"> frame.width;</tspan>
+    </text>
+<text x="32" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.3375;0.4500;0.9500;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#24292E">  </tspan><tspan fill="#D73A49">const</tspan><tspan fill="#24292E"> </tspan><tspan fill="#005CC5">width</tspan><tspan fill="#24292E"> </tspan><tspan fill="#D73A49">=</tspan><tspan fill="#24292E"> Math.</tspan><tspan fill="#6F42C1">max</tspan><tspan fill="#24292E">(</tspan><tspan fill="#005CC5">1</tspan><tspan fill="#24292E">, Math.</tspan><tspan fill="#6F42C1">round</tspan><tspan fill="#24292E">(frame.width </tspan><tspan fill="#D73A49">*</tspan><tspan fill="#24292E"> scale));</tspan>
+    </text>
+<text x="32" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4500;0.5625;0.9500;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#24292E">  </tspan><tspan fill="#D73A49">const</tspan><tspan fill="#24292E"> </tspan><tspan fill="#005CC5">height</tspan><tspan fill="#24292E"> </tspan><tspan fill="#D73A49">=</tspan><tspan fill="#24292E"> Math.</tspan><tspan fill="#6F42C1">max</tspan><tspan fill="#24292E">(</tspan><tspan fill="#005CC5">1</tspan><tspan fill="#24292E">, Math.</tspan><tspan fill="#6F42C1">round</tspan><tspan fill="#24292E">(frame.height </tspan><tspan fill="#D73A49">*</tspan><tspan fill="#24292E"> scale));</tspan>
+    </text>
+<text x="32" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.5625;0.6750;0.9500;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#24292E">  </tspan><tspan fill="#D73A49">const</tspan><tspan fill="#24292E"> </tspan><tspan fill="#005CC5">data</tspan><tspan fill="#24292E"> </tspan><tspan fill="#D73A49">=</tspan><tspan fill="#24292E"> </tspan><tspan fill="#D73A49">new</tspan><tspan fill="#24292E"> </tspan><tspan fill="#6F42C1">Uint8ClampedArray</tspan><tspan fill="#24292E">(width </tspan><tspan fill="#D73A49">*</tspan><tspan fill="#24292E"> height </tspan><tspan fill="#D73A49">*</tspan><tspan fill="#24292E"> </tspan><tspan fill="#005CC5">4</tspan><tspan fill="#24292E">);</tspan>
+    </text>
+    </g>
+  </g>
+  </g>
+</svg>

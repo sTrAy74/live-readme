@@ -1,0 +1,14 @@
+{
+  "file": "examples/fixture-app/index.html",
+  "viewport": { "width": 880, "height": 520 },
+  "fps": 12,
+  "maxWidth": 720,
+  "crop": { "selector": "[data-feature=palette]", "pad": 12 },
+  "steps": [
+    { "type": "move", "selector": "[data-swatch=blue]", "ms": 420 },
+    { "type": "click", "selector": "[data-swatch=blue]" },
+    { "type": "move", "selector": "[data-swatch=amber]", "ms": 420 },
+    { "type": "click", "selector": "[data-swatch=amber]" },
+    { "type": "wait", "ms": 400 }
+  ]
+}

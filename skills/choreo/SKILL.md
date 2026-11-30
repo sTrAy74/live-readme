@@ -9,8 +9,7 @@ description: >-
 
 # Choreo
 
-Turn a real CLI cause-and-effect story into a looping animated SVG that plays
-inline in GitHub READMEs (no GIF grain, no video controls, Retina-sharp).
+SVG engine for [live-readme](../live-readme/SKILL.md). Use that skill for a full README. This file is how to capture a CLI run and compile a storyboard.
 
 ## When to use
 
@@ -117,8 +116,10 @@ Curating tips:
 ### 4. Compile
 
 ```bash
-npm run compile -- path/to/choreo.json -o assets/choreo.svg
+npm run compile -- path/to/choreo.json -o .github/assets/hero.svg
 ```
+
+That writes `.github/assets/hero-light.svg` and `.github/assets/hero-dark.svg`.
 
 Or the example hero:
 
@@ -126,15 +127,17 @@ Or the example hero:
 npm run build:example
 ```
 
-Output is a **standalone SVG**: no `<script>`, no external fonts, dark/light via
-`prefers-color-scheme`. Safe for GitHub `<img>` tags.
+Output is a **pair of standalone SVGs**. Motion is inline SMIL (`<animate>`
+on the element it moves). No `<style>`, no `<script>`, no external fonts.
+Do not put animation in a style block.
 
 ### 5. Embed
 
 ```markdown
-<p align="center">
-  <img src="./examples/choreo-hero.svg" width="100%" alt="Choreo animated terminal storyboard" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg" />
+  <img src=".github/assets/hero-light.svg" width="100%" alt="What the animation shows" />
+</picture>
 ```
 
 Target **&lt; ~100 KB**. If larger, shorten lines or reduce panel count.

@@ -1,0 +1,18 @@
+{
+  "layout": "single",
+  "loopSeconds": 8,
+  "holdSeconds": 2.2,
+  "width": 890,
+  "height": 240,
+  "panels": [
+    {
+      "id": "fit",
+      "type": "code",
+      "step": "1",
+      "title": "encode-gif.ts",
+      "lang": "typescript",
+      "focus": [2],
+      "code": "export function fitWidth(frame: RgbaFrame, maxWidth: number): RgbaFrame {\n  if (frame.width <= maxWidth) return frame;\n  const scale = maxWidth / frame.width;\n  const width = Math.max(1, Math.round(frame.width * scale));\n  const height = Math.max(1, Math.round(frame.height * scale));\n  const data = new Uint8ClampedArray(width * height * 4);\n"
+    }
+  ]
+}

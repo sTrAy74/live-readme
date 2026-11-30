@@ -1,7 +1,7 @@
 {
-  "name": "choreo",
+  "name": "live-readme",
   "version": "0.1.0",
-  "description": "Choreographed multi-panel terminal storyboards as GitHub-native animated SVGs",
+  "description": "Agent skill that turns a repository into a GitHub README with real feature GIFs, animated CLI SVGs, and commands that were actually run",
   "type": "module",
   "bin": {
     "choreo-capture": "./skills/choreo/scripts/capture.ts",
@@ -10,7 +10,11 @@
   "scripts": {
     "capture": "tsx skills/choreo/scripts/capture.ts",
     "compile": "tsx skills/choreo/scripts/compile.ts",
-    "build:example": "tsx skills/choreo/scripts/compile.ts examples/choreo-hero.json -o examples/choreo-hero.svg"
+    "build:example": "tsx skills/choreo/scripts/compile.ts examples/choreo-hero.json -o examples/choreo-hero.svg",
+    "build:code": "tsx skills/choreo/scripts/compile.ts examples/code-panel.json -o examples/code-panel.svg",
+    "capture:gif": "tsx skills/choreo/scripts/capture-ui.ts examples/feature-gif.json -o examples/feature.gif",
+    "inspect": "tsx skills/choreo/scripts/inspect.ts",
+    "refresh": "tsx skills/choreo/scripts/refresh.ts"
   },
   "keywords": [
     "cursor-skill",
@@ -26,7 +30,14 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
+    "@types/pngjs": "^6.0.5",
+    "gifenc": "^1.0.3",
+    "playwright": "^1.49.1",
+    "pngjs": "^7.0.0",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "shiki": "^4.6.0"
   }
 }

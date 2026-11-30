@@ -10,5 +10,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["skills/**/*.ts", "examples/**/*.ts"]
+  "include": ["skills/**/*.ts", "skills/**/*.d.ts", "examples/**/*.ts"]
 }

@@ -16,11 +16,15 @@
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
 | `id` | string | yes | Unique; used by `connectFrom` and SVG ids |
+| `type` | `"terminal" \| "code"` | no | Default `terminal`. `code` is highlighted with Shiki |
 | `step` | string | no | Small badge in chrome (`"1"`, `"2"`, …) |
 | `title` | string | yes | Chrome title |
-| `prompt` | string | no | Default `"$ "` |
-| `command` | string | yes | Typed into the terminal (animated) |
-| `lines` | `Line[]` | yes | Output rows (may be empty) |
+| `prompt` | string | no | Terminal only. Default `"$ "` |
+| `command` | string | terminal | Typed into the terminal (animated) |
+| `lines` | `Line[]` | terminal | Output rows (may be empty) |
+| `code` | string | code | Source. Highlighted separately for the light and dark SVG |
+| `lang` | string | no | Shiki language. Default `plaintext` |
+| `focus` | `number[]` | no | 1-based lines to mark after the snippet appears |
 | `connectFrom` | string | no | Other panel `id` — draws animated beam into this panel |
 
 ## Line / Token
@@ -79,7 +83,9 @@ Weights scale with command length and line count so denser panels get more time.
 
 ## GitHub embedding constraints
 
-- No JavaScript inside the SVG
-- No external font or CSS URLs
-- Prefer repo-relative `<img src="./assets/choreo.svg">`
-- Dark/light handled by `@media (prefers-color-scheme)` inside the SVG
+The compiler writes two files: `<stem>-light.svg` and `<stem>-dark.svg`.
+
+- Motion is inline SMIL (`<animate>` is a child of the element it moves)
+- No `<script>`, no `<style>`, no `@keyframes`, no external fonts
+- Keep each file under ~200 KB
+- Embed with `<picture>`: dark file in `<source media="(prefers-color-scheme: dark)">`, light file on the `<img>` fallback

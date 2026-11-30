@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="420" viewBox="0 0 890 420" role="img" aria-label="Terminal storyboard">
+  <title>live-readme</title>
+  <desc>Animated terminal storyboard. Theme: light. Motion is SMIL.</desc>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.9667;0.9990;1.0000" values="1;1;0;0"/>
+    <rect width="890" height="420" rx="16" fill="#f4f5f7"/>
+<g id="panel-capture">
+    <rect x="16" y="16" width="405" height="388" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="16" y="16" width="405" height="36" rx="12" fill="#eef0f3"/>
+    <rect x="16" y="44" width="405" height="8" fill="#eef0f3"/>
+    <circle cx="34" cy="34" r="5" fill="#ff5f57"/>
+    <circle cx="52" cy="34" r="5" fill="#febc2e"/>
+    <circle cx="70" cy="34" r="5" fill="#28c840"/>
+    <g>
+          <rect x="385" y="24" width="22" height="20" rx="6" fill="#ddf4ff"/>
+          <text x="396" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0550ae">1</text>
+        </g>
+    <text x="88" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#656d76">Capture real CLI</text>
+    <clipPath id="clip-capture"><rect x="17" y="52" width="403" height="351"/></clipPath>
+    <g clip-path="url(#clip-capture)">
+      <text x="32" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#0550ae">~/choreo $ </text>
+<clipPath id="cmd-capture">
+    <rect x="117.8" y="62" width="0" height="22">
+      <animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0000;0.1643;0.9667;1.0000" values="0;0;218.4;218.4;0"/>
+    </rect>
+  </clipPath>
+<text x="117.8" y="78" clip-path="url(#cmd-capture)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328">npm run capture -- -- npm -v</text>
+<g>
+    <rect x="117.8" y="65" width="7" height="15" fill="#1f2328">
+      <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0000;0.1643;0.9667;1.0000" values="117.8;117.8;336.2;336.2;117.8"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.0000;0.0000;0.0411;0.0821;0.1232;0.1643;0.1743;1.0000" values="1;1;0;1;0;1;0;0"/>
+    </rect>
+  </g>
+<text x="32" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1643;0.1995;0.9667;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#116329">Wrote capture.json </tspan><tspan fill="#1f2328" fill-opacity="0.65">(1 line)</tspan>
+    </text>
+<text x="32" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.1995;0.2347;0.9667;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#1b7c83">✓ ANSI kept · secrets redacted</tspan>
+    </text>
+    </g>
+  </g>
+<g id="panel-compile">
+    <rect x="435" y="16" width="439" height="187" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="435" y="16" width="439" height="36" rx="12" fill="#eef0f3"/>
+    <rect x="435" y="44" width="439" height="8" fill="#eef0f3"/>
+    <circle cx="453" cy="34" r="5" fill="#ff5f57"/>
+    <circle cx="471" cy="34" r="5" fill="#febc2e"/>
+    <circle cx="489" cy="34" r="5" fill="#28c840"/>
+    <g>
+          <rect x="838" y="24" width="22" height="20" rx="6" fill="#ddf4ff"/>
+          <text x="849" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0550ae">2</text>
+        </g>
+    <text x="507" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#656d76">Compile storyboard</text>
+    <clipPath id="clip-compile"><rect x="436" y="52" width="437" height="150"/></clipPath>
+    <g clip-path="url(#clip-compile)">
+      <text x="451" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#0550ae">~/choreo $ </text>
+<clipPath id="cmd-compile">
+    <rect x="536.8" y="62" width="0" height="22">
+      <animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2347;0.3989;0.9667;1.0000" values="0;0;218.4;218.4;0"/>
+    </rect>
+  </clipPath>
+<text x="536.8" y="78" clip-path="url(#cmd-compile)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328">npm run compile -- hero.json</text>
+<g>
+    <rect x="536.8" y="65" width="7" height="15" fill="#1f2328">
+      <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2347;0.3989;0.9667;1.0000" values="536.8;536.8;755.2;755.2;536.8"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.0000;0.2347;0.2757;0.3168;0.3579;0.3989;0.4089;1.0000" values="0;1;0;1;0;1;0;0"/>
+    </rect>
+  </g>
+<text x="451" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.3989;0.4341;0.9667;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#116329">Wrote hero.svg </tspan><tspan fill="#1f2328" fill-opacity="0.65">(12s loop)</tspan>
+    </text>
+<text x="451" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4341;0.4693;0.9667;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#1b7c83">3 panels · dark/light auto</tspan>
+    </text>
+    </g>
+  </g>
+<g id="panel-embed">
+    <rect x="435" y="217" width="439" height="187" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="435" y="217" width="439" height="36" rx="12" fill="#eef0f3"/>
+    <rect x="435" y="245" width="439" height="8" fill="#eef0f3"/>
+    <circle cx="453" cy="235" r="5" fill="#ff5f57"/>
+    <circle cx="471" cy="235" r="5" fill="#febc2e"/>
+    <circle cx="489" cy="235" r="5" fill="#28c840"/>
+    <g>
+          <rect x="838" y="225" width="22" height="20" rx="6" fill="#ddf4ff"/>
+          <text x="849" y="239" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0550ae">3</text>
+        </g>
+    <text x="507" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#656d76">Embed in README</text>
+    <clipPath id="clip-embed"><rect x="436" y="253" width="437" height="150"/></clipPath>
+    <g clip-path="url(#clip-embed)">
+      <text x="451" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#0550ae">~/choreo $ </text>
+<clipPath id="cmd-embed">
+    <rect x="536.8" y="263" width="0" height="22">
+      <animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4928;0.6395;0.9667;1.0000" values="0;0;195.0;195.0;0"/>
+    </rect>
+  </clipPath>
+<text x="536.8" y="279" clip-path="url(#cmd-embed)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328">img hero.svg &gt;&gt; README.md</text>
+<g>
+    <rect x="536.8" y="266" width="7" height="15" fill="#1f2328">
+      <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4928;0.6395;0.9667;1.0000" values="536.8;536.8;731.8;731.8;536.8"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.0000;0.4928;0.5295;0.5661;0.6028;0.6395;0.6495;1.0000" values="0;1;0;1;0;1;0;0"/>
+    </rect>
+  </g>
+<text x="451" y="305" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6395;0.6747;0.9667;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#116329" font-weight="700">✓ GitHub-native SVG</tspan>
+    </text>
+<text x="451" y="323" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328" opacity="0">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.6747;0.7099;0.9667;1.0000" values="0;0;1;1;0"/>
+      <tspan fill="#9a6700">No GIF · Retina sharp</tspan>
+    </text>
+    </g>
+  </g>
+<path d="M 421.0 210.0 C 428.0 210.0, 428.0 109.5, 435.0 109.5" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="126.8" stroke-dashoffset="126.8" opacity="0">
+    <animate attributeName="stroke-dashoffset" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4693;0.4928;0.9667;1.0000" values="126.8;126.8;0;0;126.8"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.4693;0.4928;0.9667;1.0000" values="0;0;1;1;0"/>
+  </path>
+<path d="M 654.5 203.0 C 654.5 203.0, 654.5 217.0, 654.5 217.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="24.0" stroke-dashoffset="24.0" opacity="0">
+    <animate attributeName="stroke-dashoffset" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7099;0.7333;0.9667;1.0000" values="24.0;24.0;0;0;24.0"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7099;0.7333;0.9667;1.0000" values="0;0;1;1;0"/>
+  </path>
+  </g>
+</svg>

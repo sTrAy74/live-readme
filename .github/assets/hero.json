@@ -1,0 +1,21 @@
+{
+  "layout": "single",
+  "loopSeconds": 9,
+  "holdSeconds": 2.4,
+  "width": 890,
+  "height": 260,
+  "panels": [
+    {
+      "id": "inspect",
+      "step": "1",
+      "title": "inspect this repo",
+      "prompt": "~/live-readme $ ",
+      "command": "npm run inspect",
+      "lines": [
+        { "tokens": [{ "text": "\"packageManager\": \"npm\"," }] },
+        { "tokens": [{ "text": "\"name\": \"live-readme\"," }] },
+        { "tokens": [{ "text": "\"kind\": \"cli\"," }] }
+      ]
+    }
+  ]
+}

@@ -1,59 +1,91 @@
-# choreo
+# live-readme
 
-<p align="center">
-  <img src="./examples/choreo-hero.svg" width="100%" alt="Choreo animated multi-panel terminal storyboard" />
-</p>
-
-**Choreographed multi-panel terminal storyboards** as GitHub-native animated SVGs — automatic dark/light mode, no GIF grain, no video player.
-
-Cursor Agent Skill + TypeScript compiler. The agent designs the story and captures real CLI output; `compile.ts` turns a declarative `choreo.json` into a looping SVG safe for README `<img>` tags.
-
-## Why
-
-Hand-authoring CSS `@keyframes` timelines inside SVG is miserable (no flex text, no delay-across-loops). Tools like `svg-term` do one window. Choreo does **cause → effect across panels** with beams, typing, and streamed ANSI — compiled deterministically.
-
-## Quick start
+One skill that turns a repository into a GitHub README from real runs: an animated terminal or code SVG, a feature GIF with a visible cursor, and commands that exist in the project.
 
 ```bash
 npm install
-npm run build:example   # writes examples/choreo-hero.svg
+npm run refresh
 ```
 
-Capture a real command:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg" />
+    <img src=".github/assets/hero-light.svg" width="100%" alt="npm run inspect prints packageManager npm, name live-readme, and kind cli" />
+  </picture>
+</p>
+
+The lines in the hero are from `npm run inspect` on this repo. The build plan is in [AGENTS.md](./AGENTS.md).
+
+## Features
+
+<table>
+<tr>
+<td width="58%">
+
+**Highlighted source.** `compile.ts` turns a `code` panel into two SMIL SVGs, GitHub Light and GitHub Dark. The snippet is the opening of `fitWidth` in `skills/choreo/scripts/encode-gif.ts`. Line 2 is the early return.
+
+</td>
+<td width="42%">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/code-dark.svg" />
+  <img src=".github/assets/code-light.svg" width="100%" alt="fitWidth source, with the early return focused" />
+</picture>
+
+</td>
+</tr>
+<tr>
+<td width="58%">
+
+**A recorded page.** `capture-ui.ts` drives Playwright, draws a cursor and click ripple, crops the feature, and encodes a GIF with no ffmpeg. This recording is the fixture page in `examples/fixture-app/`.
+
+</td>
+<td width="42%">
+
+<img src=".github/assets/palette.gif" width="100%" alt="Cursor selects Blue, then Amber, on the palette fixture" />
+
+</td>
+</tr>
+</table>
+
+## Quickstart
 
 ```bash
-npm run capture -- --out .capture/demo.json -- npm -v
+npm install
+npm run refresh    # rebuilds .github/assets from .github/live-readme.json
+npm run inspect    # prints repo facts, no .env values
 ```
 
-Compile a storyboard:
+Install the skill into an agent that reads this checkout:
 
 ```bash
-npm run compile -- examples/choreo-hero.json -o examples/choreo-hero.svg
+npx skills add . --skill live-readme
 ```
 
-## Skill install
+When this repo has a Git remote, the same command takes that URL instead of `.`.
 
-Copy or symlink into a project:
+## How it works
 
-```bash
-mkdir -p .cursor/skills
-ln -s "$(pwd)/skills/choreo" .cursor/skills/choreo
-```
+The agent follows [`skills/live-readme/SKILL.md`](skills/live-readme/SKILL.md). The engines it runs are in `skills/choreo/scripts/`:
 
-Or drop `skills/choreo/` into your personal Agent Store. Then ask the agent:
+| Script | Role |
+| --- | --- |
+| `inspect.ts` | Manifests, scripts, bins, routes, env key names, README headings |
+| `capture.ts` | A real command, ANSI tokens, home paths and obvious secrets redacted |
+| `compile.ts` | Storyboard to `*-light.svg` and `*-dark.svg` |
+| `capture-ui.ts` | Page steps to a GIF and a poster PNG |
+| `refresh.ts` | Re-runs `.github/live-readme.json` |
 
-> Use the choreo skill to add an animated README demo for this CLI.
+This checkout links the skill for Cursor, Claude, and other agents that look in `.cursor/skills`, `.claude/skills`, and `.agents/skills`.
 
-## Layouts
+## Details
 
-| Layout | Panels |
-|--------|--------|
-| `single` | One terminal |
-| `split-horizontal` | Two side-by-side |
-| `split-vertical` | Two stacked |
-| `bento-3` | Left tall + two stacked right |
+<details>
+<summary>SVG layouts</summary>
 
-See [`skills/choreo/schema.md`](skills/choreo/schema.md) for the full JSON schema and [`skills/choreo/SKILL.md`](skills/choreo/SKILL.md) for the agent playbook.
+`single`, `split-horizontal`, `split-vertical`, and `bento-3`. Field list: [`skills/choreo/schema.md`](skills/choreo/schema.md).
+
+</details>
 
 ## License
 
